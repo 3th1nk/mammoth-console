@@ -462,7 +462,7 @@ export interface paths {
         /**
          * Latest post-install acceptance report
          * @description The newest post-install acceptance report (docs/06-install-pipeline.md
-         *     §5, docs/09-roadmap.md 下一阶段 12): the freshly installed system's
+         *     §5): the freshly installed system's
          *     collected facts held against the declared intent — hostname, declared
          *     mounts, system identity (kernel / os / /proc/cmdline). Evidence,
          *     never a gate: verdict pass | degraded | fail degrades on facts
@@ -487,8 +487,7 @@ export interface paths {
         };
         /**
          * Latest decommission evidence report
-         * @description The newest decommission report (docs/07-bmc.md §6.6, docs/09-roadmap.md
-         *     下一阶段 18): what was erased (serials + the controller's own reported
+         * @description The newest decommission report (docs/07-bmc.md §6.6): what was erased (serials + the controller's own reported
          *     sanitization mechanisms), and what the machine looked like at
          *     retirement — firmware inventory, SEL tail, BIOS snapshot, identity
          *     facts. Evidence for the asset ledger; the retired state itself rides
@@ -896,7 +895,7 @@ export interface paths {
         put?: never;
         /**
          * Submit zero-registration enrollment findings
-         * @description Machine-facing endpoint for the enrollment probe (docs/09-roadmap.md,
+         * @description Machine-facing endpoint for the enrollment probe (docs/11-pxe-walkthrough.md,
          *     zero-registration entry): an unknown MAC was offered the shared
          *     enrollment payload, scanned /sys and reports here. The configured
          *     enrollment token in the path is the credential (a mismatching token
@@ -922,8 +921,8 @@ export interface paths {
         };
         /**
          * Fetch a shared enrollment boot tree file
-         * @description Machine-facing endpoint serving the shared enrollment payload (docs/
-         *     09-roadmap.md, zero-registration entry): one boot tree for every
+         * @description Machine-facing endpoint serving the shared enrollment payload (docs/11-pxe-walkthrough.md,
+         *     zero-registration entry): one boot tree for every
          *     unknown MAC, built once at startup when MAMMOTH_PXE_ENROLL is on.
          *     The tree carries the enrollment token in its overlay — the same
          *     provisioning-L2 trust model as the per-task boot trees. 404 when
@@ -951,7 +950,7 @@ export interface paths {
         /**
          * List zero-registration PXE sightings
          * @description Machines that announced themselves over PXE but are not registered
-         *     yet (docs/09-roadmap.md, zero-registration entry): firmware
+         *     yet (docs/11-pxe-walkthrough.md, zero-registration entry): firmware
          *     observations arrive from the PXE responder (DHCP option 93), the
          *     hardware report from the enrollment probe when it has booted.
          *     Promotion to a registered machine (claim) is a follow-up operation.
@@ -1007,7 +1006,7 @@ export interface paths {
         put?: never;
         /**
          * Promote a zero-registration sighting to a registered machine
-         * @description Claims a pending sighting (docs/09-roadmap.md, zero-registration
+         * @description Claims a pending sighting (docs/11-pxe-walkthrough.md, zero-registration
          *     entry). Creates the machine exactly as POST /machines would, then
          *     migrates the pending data so nothing gathered by itself is lost: the
          *     firmware observation into the machine's PXE observation columns and
@@ -1059,8 +1058,7 @@ export interface paths {
         put?: never;
         /**
          * Register an image artifact and start the fetch
-         * @description Registers a distro ISO in the artifact library (docs/09-roadmap.md
-         *     下一阶段 6). The fetch worker downloads the source into the
+         * @description Registers a distro ISO in the artifact library (docs/04-install-spec.md §4.1). The fetch worker downloads the source into the
          *     content-addressed cache and enforces the registered sha256 — a
          *     mismatched download is never cached. Registration of bytes the
          *     library already holds (same digest, ready) completes immediately by
@@ -1111,7 +1109,7 @@ export interface paths {
         };
         /**
          * Fetch the cached image file (machine face)
-         * @description Machine-facing endpoint for the dd pathway (docs/09「镜像直写通路」):
+         * @description Machine-facing endpoint for the dd pathway (docs/04-install-spec.md §5.45):
          *     the streaming machine pulls the cached whole-disk image over HTTP —
          *     the same trust model as /netboot/files (the provisioning L2 is the
          *     boundary; the path carries no bearer token). Range requests are
@@ -1506,7 +1504,7 @@ export interface components {
         };
         /**
          * @description A machine that announced itself over PXE but is not registered yet
-         *     (docs/09-roadmap.md, zero-registration entry). firmware comes from
+         *     (docs/11-pxe-walkthrough.md, zero-registration entry). firmware comes from
          *     the PXE responder (DHCP option 93); report from the enrollment
          *     probe's /sys scan when it has booted. Not a machine resource —
          *     promotion (claim) is a follow-up operation.
@@ -2258,7 +2256,7 @@ export interface components {
                 /**
                  * @description Explicitly declared (no implicit detection), e.g. rocky9.
                  *     The special key `dd` selects the image-direct-write pathway
-                 *     (docs/09「镜像直写通路」): the spec's image is a pre-built
+                 *     (docs/04-install-spec.md §5.45): the spec's image is a pre-built
                  *     whole-disk image streamed onto exactly one target disk by the
                  *     agent initramfs — both boot carriers (virtual_media via the
                  *     alpine standard ISO mounted by the BMC, and PXE via the
@@ -2626,7 +2624,7 @@ export interface components {
              */
             size_bytes?: number;
             /**
-             * @description Compression the fetch worker sniffed from the cache file's magic bytes (docs/09「镜像直写通路」). Present from detection on; absent on legacy rows fetched before the field existed (treat as raw).
+             * @description Compression the fetch worker sniffed from the cache file's magic bytes (docs/04-install-spec.md §5.45). Present from detection on; absent on legacy rows fetched before the field existed (treat as raw).
              * @enum {string}
              */
             format?: "raw" | "raw.gz" | "raw.xz";
